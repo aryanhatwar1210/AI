@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 90%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 90%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 90%;
+
+    --primary: 130 100% 50%;
+    --primary-foreground: 0 0% 2%;
+
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 80%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 130 100% 50%;
+    --accent-foreground: 0 0% 2%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 130 100% 50%;
+
+    --radius: 0.25rem;
+
+    --neon-glow: 0 0 10px hsl(130 100% 50% / 0.5), 0 0 30px hsl(130 100% 50% / 0.2), 0 0 60px hsl(130 100% 50% / 0.1);
+    --neon-glow-strong: 0 0 10px hsl(130 100% 50% / 0.8), 0 0 40px hsl(130 100% 50% / 0.4), 0 0 80px hsl(130 100% 50% / 0.2);
+    --card-glow: 0 0 1px hsl(130 100% 50% / 0.3), inset 0 0 20px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 130 100% 50%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 130 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .neon-text {
+    color: hsl(130 100% 50%);
+    text-shadow: var(--neon-glow);
+  }
+  .neon-border {
+    border-color: hsl(130 100% 50% / 0.4);
+    box-shadow: var(--card-glow);
+  }
+  .neon-border-strong {
+    border-color: hsl(130 100% 50% / 0.6);
+    box-shadow: var(--neon-glow);
+  }
+  .scan-line {
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(130 100% 50% / 0.03) 2px,
+      hsl(130 100% 50% / 0.03) 4px
+    );
+  }
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(130 100% 50% / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(130 100% 50% / 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hud-corner {
+    position: relative;
+  }
+  .hud-corner::before,
+  .hud-corner::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: hsl(130 100% 50% / 0.6);
+  }
+  .hud-corner::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  .hud-corner::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(0 0% 4%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(130 100% 50% / 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(130 100% 50% / 0.5);
+}
